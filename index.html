@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -6,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rentokart — Luxury Designer Clothing Rental Boutique</title>
 
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -39,7 +36,6 @@
     };
   </script>
 
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
@@ -49,9 +45,7 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    .font-serif-display {
-      font-family: 'Playfair Display', serif;
-    }
+    .font-serif-display { font-family: 'Playfair Display', serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .glass-nav {
@@ -59,42 +53,38 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
-    .product-card:hover .product-img {
-      transform: scale(1.05);
-    }
+    .product-card:hover .product-img { transform: scale(1.05); }
     @keyframes slideUp {
       from { opacity: 0; transform: translate(-50%, 16px); }
       to { opacity: 1; transform: translate(-50%, 0); }
     }
-    .toast-anim {
-      animation: slideUp 0.25s ease-out forwards;
-    }
+    .toast-anim { animation: slideUp 0.25s ease-out forwards; }
+    button:disabled { cursor: not-allowed; }
   </style>
 </head>
 <body class="bg-cream text-plum antialiased pb-24 md:pb-0">
 
-  <!-- ==================== MAINTENANCE MODE OVERLAY ==================== -->
+  <!-- MAINTENANCE OVERLAY -->
   <div id="maintenanceOverlay" class="hidden fixed inset-0 z-[100] bg-blush/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
     <div class="w-16 h-16 rounded-full bg-white shadow-soft flex items-center justify-center mb-5 text-rosegoldDark">
       <i data-lucide="sparkles" class="w-8 h-8"></i>
     </div>
     <span class="text-xs uppercase tracking-[0.2em] text-rosegoldDark font-bold mb-2">Rentokart Boutique</span>
     <h1 class="font-serif-display text-3xl sm:text-4xl font-semibold text-plum mb-3">Refreshing Our Designer Wardrobe</h1>
-    <p id="maintenanceMsg" class="text-plumMuted max-w-md text-sm sm:text-base leading-relaxed">
+    <p class="text-plumMuted max-w-md text-sm sm:text-base leading-relaxed">
       Our stylists are steaming new bridal &amp; festive arrivals. We will be back online very soon!
     </p>
   </div>
 
-  <!-- ==================== ANNOUNCEMENT BAR ==================== -->
+  <!-- ANNOUNCEMENT BAR -->
   <div id="announcementBar" class="bg-plum text-cream text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
     ✨ Free Steam Dry-Cleaning on Every Rental • Use code FIRST15 for 15% OFF
   </div>
 
-  <!-- ==================== STICKY GLASS HEADER ==================== -->
+  <!-- HEADER -->
   <header class="sticky top-0 z-40 glass-nav border-b border-petal/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Logo -->
-      <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 shrink-0">
+      <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 shrink-0">
         <div class="w-9 h-9 rounded-full bg-gradient-to-br from-rosegold to-rosegoldDark flex items-center justify-center text-white shadow-glow">
           <i data-lucide="gem" class="w-4 h-4"></i>
         </div>
@@ -104,30 +94,21 @@
         </div>
       </a>
 
-      <!-- Desktop Search -->
       <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
         <i data-lucide="search" class="w-4 h-4 text-plumMuted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input
-          id="desktopSearch"
-          type="text"
-          placeholder="Search lehengas, haldi outfits, cocktail gowns..."
-          class="w-full pl-10 pr-4 py-2 rounded-full bg-blush/80 border border-petal text-sm text-plum placeholder:text-plumMuted/70 focus:outline-none focus:border-rosegold focus:bg-white transition"
-        />
+        <input id="desktopSearch" type="text" placeholder="Search lehengas, haldi outfits, cocktail gowns..."
+          class="w-full pl-10 pr-4 py-2 rounded-full bg-blush/80 border border-petal text-sm text-plum placeholder:text-plumMuted/70 focus:outline-none focus:border-rosegold focus:bg-white transition" />
       </div>
 
-      <!-- Header Actions -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <button onclick="openSupportModal()" title="Customer Support" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-blush hover:bg-petal text-plum text-xs font-semibold border border-petal transition">
-          <i data-lucide="headphones" class="w-3.5 h-3.5 text-rosegoldDark"></i>
-          Support
+        <button onclick="openSupportModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-blush hover:bg-petal text-plum text-xs font-semibold border border-petal transition">
+          <i data-lucide="headphones" class="w-3.5 h-3.5 text-rosegoldDark"></i> Support
         </button>
-
-        <button id="wishlistBtn" onclick="toggleWishlistOnly()" title="Saved Outfits" class="relative p-2.5 rounded-full hover:bg-blush text-plum transition">
+        <button onclick="toggleWishlistOnly()" title="Saved Outfits" class="relative p-2.5 rounded-full hover:bg-blush text-plum transition">
           <i data-lucide="heart" class="w-5 h-5"></i>
           <span id="wishlistBadge" class="hidden absolute top-1 right-1 w-4 h-4 rounded-full bg-rosegoldDark text-white text-[10px] font-bold flex items-center justify-center">0</span>
         </button>
-
-        <button id="accountHeaderBtn" onclick="openAccountModal('profile')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-plum hover:bg-rosegoldDark text-white text-xs font-semibold transition shadow-soft">
+        <button onclick="openAccountModal('profile')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-plum hover:bg-rosegoldDark text-white text-xs font-semibold transition shadow-soft">
           <i data-lucide="user" class="w-3.5 h-3.5"></i>
           <span id="accountHeaderLabel">Sign In</span>
         </button>
@@ -135,7 +116,7 @@
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
+  <!-- HERO -->
   <section class="relative overflow-hidden bg-gradient-to-b from-blush via-blush/60 to-cream pt-8 pb-10 sm:pt-12 sm:pb-14">
     <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-rosegold/10 blur-3xl"></div>
     <div class="pointer-events-none absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-petal/60 blur-3xl"></div>
@@ -143,8 +124,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
       <div class="max-w-2xl">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-petal text-rosegoldDark text-xs font-semibold tracking-wide shadow-sm mb-4">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          Curated Luxury Rental Boutique
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Curated Luxury Rental Boutique
         </span>
         <h1 id="heroTitle" class="font-serif-display text-3xl sm:text-5xl font-semibold text-plum leading-tight mb-3">
           Wear Designer. <span class="italic text-rosegoldDark">Rent Effortlessly.</span>
@@ -152,7 +132,6 @@
         <p id="heroSubtitle" class="text-plumMuted text-sm sm:text-base leading-relaxed mb-6 max-w-xl">
           Bridal lehengas, haldi silhouettes, cocktail gowns &amp; festive sets at a fraction of retail. Steam-sanitized and delivered to your doorstep.
         </p>
-
         <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-medium text-plumMuted">
           <span class="inline-flex items-center gap-1.5 bg-white/85 px-3 py-1.5 rounded-full border border-petal">
             <i data-lucide="shield-check" class="w-3.5 h-3.5 text-rosegoldDark"></i> 100% Refundable Deposit
@@ -166,37 +145,27 @@
         </div>
       </div>
 
-      <!-- Mobile Search -->
       <div class="mt-6 md:hidden relative">
         <i data-lucide="search" class="w-4 h-4 text-plumMuted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input
-          id="mobileSearch"
-          type="text"
-          placeholder="Search lehengas, haldi, cocktail gowns..."
-          class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-petal text-sm text-plum placeholder:text-plumMuted/70 shadow-sm focus:outline-none focus:border-rosegold"
-        />
+        <input id="mobileSearch" type="text" placeholder="Search lehengas, haldi, cocktail gowns..."
+          class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-petal text-sm text-plum placeholder:text-plumMuted/70 shadow-sm focus:outline-none focus:border-rosegold" />
       </div>
     </div>
   </section>
 
-  <!-- ==================== OCCASION FILTERS & CATALOG ==================== -->
+  <!-- CATALOG -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-    <!-- Occasion Pills -->
     <div class="mb-5">
       <div class="flex items-center justify-between mb-2.5">
         <h2 class="text-xs font-bold uppercase tracking-[0.14em] text-plumMuted">Shop by Occasion</h2>
         <span id="catalogCount" class="text-xs text-plumMuted font-medium">Loading outfits...</span>
       </div>
-      <div id="occasionPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="occasionPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
     </div>
 
-    <!-- Sort & Status Row -->
     <div class="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-petal/70">
-      <div id="liveSyncPill" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-blush text-plumMuted border border-petal">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-        Live Boutique Sync
+      <div class="inline-flex items-center gap-1.5 text-[11px] font-medium px-3 py-1 rounded-full bg-blush text-plumMuted border border-petal">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Boutique Sync
       </div>
       <div class="flex items-center gap-2">
         <label for="sortSelect" class="text-xs text-plumMuted font-medium">Sort:</label>
@@ -208,7 +177,6 @@
       </div>
     </div>
 
-    <!-- Product Grid -->
     <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
       <div class="animate-pulse rounded-2xl bg-blush/80 h-72 sm:h-96"></div>
       <div class="animate-pulse rounded-2xl bg-blush/80 h-72 sm:h-96"></div>
@@ -216,20 +184,17 @@
       <div class="animate-pulse rounded-2xl bg-blush/80 h-72 sm:h-96 hidden lg:block"></div>
     </div>
 
-    <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-16 px-4">
       <div class="w-14 h-14 mx-auto rounded-full bg-blush flex items-center justify-center text-rosegoldDark mb-4">
         <i data-lucide="search-x" class="w-6 h-6"></i>
       </div>
       <h3 class="font-serif-display text-xl font-semibold text-plum mb-1">No outfits found</h3>
       <p class="text-sm text-plumMuted mb-5">Try another occasion or clear your search filter.</p>
-      <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-plum text-white text-xs font-semibold hover:bg-rosegoldDark transition">
-        Show All Outfits
-      </button>
+      <button onclick="resetFilters()" class="px-5 py-2.5 rounded-full bg-plum text-white text-xs font-semibold hover:bg-rosegoldDark transition">Show All Outfits</button>
     </div>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- FOOTER -->
   <footer class="mt-14 border-t border-petal bg-blush/50 py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div>
@@ -240,37 +205,30 @@
     </div>
   </footer>
 
-  <!-- ==================== FLOATING 3-WAY SUPPORT BUTTON ==================== -->
-  <button
-    onclick="openSupportModal()"
-    class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-rosegold to-rosegoldDark text-white text-xs font-bold shadow-glow hover:scale-105 transition"
-    aria-label="Customer Support"
-  >
+  <!-- FLOATING SUPPORT -->
+  <button onclick="openSupportModal()" aria-label="Customer Support"
+    class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-rosegold to-rosegoldDark text-white text-xs font-bold shadow-glow hover:scale-105 transition">
     <i data-lucide="message-circle-heart" class="w-5 h-5"></i>
     <span class="hidden sm:inline">Need Help?</span>
   </button>
 
-  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <!-- MOBILE BOTTOM NAV -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-petal px-4 py-2 flex items-center justify-around shadow-soft">
     <button onclick="resetFilters(); window.scrollTo({top:0, behavior:'smooth'})" class="flex flex-col items-center gap-0.5 text-rosegoldDark p-1">
-      <i data-lucide="sparkles" class="w-5 h-5"></i>
-      <span class="text-[10px] font-semibold">Explore</span>
+      <i data-lucide="sparkles" class="w-5 h-5"></i><span class="text-[10px] font-semibold">Explore</span>
     </button>
     <button onclick="toggleWishlistOnly()" class="flex flex-col items-center gap-0.5 text-plumMuted hover:text-rosegoldDark p-1">
-      <i data-lucide="heart" class="w-5 h-5"></i>
-      <span class="text-[10px] font-medium">Saved</span>
+      <i data-lucide="heart" class="w-5 h-5"></i><span class="text-[10px] font-medium">Saved</span>
     </button>
     <button onclick="openAccountModal('rentals')" class="flex flex-col items-center gap-0.5 text-plumMuted hover:text-rosegoldDark p-1">
-      <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-      <span class="text-[10px] font-medium">Rentals</span>
+      <i data-lucide="shopping-bag" class="w-5 h-5"></i><span class="text-[10px] font-medium">Rentals</span>
     </button>
     <button onclick="openAccountModal('profile')" class="flex flex-col items-center gap-0.5 text-plumMuted hover:text-rosegoldDark p-1">
-      <i data-lucide="user" class="w-5 h-5"></i>
-      <span class="text-[10px] font-medium">Account</span>
+      <i data-lucide="user" class="w-5 h-5"></i><span class="text-[10px] font-medium">Account</span>
     </button>
   </nav>
 
-  <!-- ==================== MODAL 1: BOOKING & AVAILABILITY ==================== -->
+  <!-- MODAL 1: BOOKING -->
   <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-plum/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
     <div class="bg-cream w-full max-w-4xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[94vh] flex flex-col my-auto">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-petal bg-white shrink-0">
@@ -279,7 +237,6 @@
       </div>
 
       <div class="overflow-y-auto p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Left: Image Gallery & Size Guide -->
         <div class="space-y-4">
           <div class="relative rounded-2xl overflow-hidden bg-blush aspect-[3/4]">
             <img id="bmMainImg" src="" alt="" class="w-full h-full object-cover" />
@@ -287,11 +244,8 @@
               <span class="px-5 py-2 rounded-full bg-white text-plum font-bold text-xs uppercase tracking-widest shadow-lg">Out of Rent</span>
             </div>
           </div>
-
-          <!-- Thumbnail Strip -->
           <div id="bmThumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
 
-          <!-- Size & Fit Guide -->
           <div class="rounded-2xl bg-blush/70 border border-petal p-4">
             <div class="flex items-center justify-between mb-2">
               <h4 class="text-xs font-bold uppercase tracking-wider text-plum flex items-center gap-1.5">
@@ -316,12 +270,11 @@
           </div>
         </div>
 
-        <!-- Right: Date Picker, Availability, Coupon & Checkout -->
         <div class="flex flex-col justify-between space-y-4">
           <div class="space-y-4">
             <div>
               <h2 id="bmTitle" class="font-serif-display text-2xl sm:text-3xl font-semibold text-plum leading-snug">Outfit Name</h2>
-              <div class="flex items-baseline gap-2.5 mt-1">
+              <div class="flex flex-wrap items-baseline gap-2.5 mt-1">
                 <span id="bmRentPrice" class="text-xl font-bold text-rosegoldDark">₹0</span>
                 <span class="text-xs text-plumMuted">/ rental</span>
                 <span id="bmDepositBadge" class="text-[11px] font-semibold bg-blush text-plum px-2.5 py-0.5 rounded-full border border-petal">Deposit: ₹0</span>
@@ -329,13 +282,11 @@
               <p id="bmDesc" class="text-xs sm:text-sm text-plumMuted leading-relaxed mt-2"></p>
             </div>
 
-            <!-- Size Selector -->
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-plum mb-1.5">Select Size</label>
               <div id="bmSizeSelector" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <!-- Start & End Date Picker -->
             <div class="p-3.5 rounded-2xl bg-white border border-petal space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-plum">Rental Dates</span>
@@ -354,7 +305,6 @@
               <div id="bmAvailabilityBox" class="hidden text-xs font-semibold px-3 py-2 rounded-xl border"></div>
             </div>
 
-            <!-- Delivery Address Selector -->
             <div class="p-3.5 rounded-2xl bg-white border border-petal space-y-2.5">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wider text-plum">Delivery Address</span>
@@ -372,7 +322,6 @@
               </div>
             </div>
 
-            <!-- Promo Code -->
             <div>
               <div class="flex gap-2">
                 <input id="bmCouponInput" type="text" placeholder="Promo code (e.g. FIRST15)" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-petal text-xs font-bold uppercase text-plum focus:outline-none focus:border-rosegold" />
@@ -381,33 +330,16 @@
               <p id="bmCouponMsg" class="hidden text-[11px] mt-1 font-semibold"></p>
             </div>
 
-            <!-- Price Breakdown -->
             <div class="rounded-2xl bg-blush/70 border border-petal p-4 space-y-1.5 text-xs">
-              <div class="flex justify-between text-plumMuted">
-                <span>Rental Fee (<span id="bmDaysCount">3</span> days)</span>
-                <span id="bmSumRent" class="font-semibold text-plum">₹0</span>
-              </div>
-              <div class="flex justify-between text-plumMuted">
-                <span>Refundable Security Deposit</span>
-                <span id="bmSumDeposit" class="font-semibold text-plum">₹0</span>
-              </div>
-              <div class="flex justify-between text-plumMuted">
-                <span>Doorstep Delivery &amp; Pickup</span>
-                <span id="bmSumDelivery" class="font-semibold text-plum">₹149</span>
-              </div>
-              <div id="bmSumDiscountRow" class="hidden flex justify-between text-emerald-700 font-semibold">
-                <span>Promo Discount</span>
-                <span id="bmSumDiscount">-₹0</span>
-              </div>
-              <div class="border-t border-petal pt-2 mt-1 flex justify-between text-sm font-bold text-plum">
-                <span>Total Payable</span>
-                <span id="bmSumTotal" class="text-rosegoldDark">₹0</span>
-              </div>
+              <div class="flex justify-between text-plumMuted"><span>Rental Fee (<span id="bmDaysCount">3</span> days)</span><span id="bmSumRent" class="font-semibold text-plum">₹0</span></div>
+              <div class="flex justify-between text-plumMuted"><span>Refundable Security Deposit</span><span id="bmSumDeposit" class="font-semibold text-plum">₹0</span></div>
+              <div class="flex justify-between text-plumMuted"><span>Doorstep Delivery &amp; Pickup</span><span id="bmSumDelivery" class="font-semibold text-plum">₹149</span></div>
+              <div id="bmSumDiscountRow" class="hidden flex justify-between text-emerald-700 font-semibold"><span>Promo Discount</span><span id="bmSumDiscount">-₹0</span></div>
+              <div class="border-t border-petal pt-2 mt-1 flex justify-between text-sm font-bold text-plum"><span>Total Payable</span><span id="bmSumTotal" class="text-rosegoldDark">₹0</span></div>
             </div>
           </div>
 
-          <!-- Confirm Booking CTA -->
-          <button id="bmSubmitBtn" onclick="submitRentalBooking()" class="w-full py-3.5 rounded-2xl bg-plum hover:bg-rosegoldDark text-white font-bold text-sm shadow-glow transition flex items-center justify-center gap-2">
+          <button id="bmSubmitBtn" onclick="submitRentalBooking(this)" class="w-full py-3.5 rounded-2xl bg-plum hover:bg-rosegoldDark text-white font-bold text-sm shadow-glow transition flex items-center justify-center gap-2">
             <span>Confirm Rental Booking</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
@@ -416,10 +348,9 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: FULL USER ACCOUNT & LIVE CAMERA KYC ==================== -->
+  <!-- MODAL 2: ACCOUNT & KYC -->
   <div id="accountModal" class="hidden fixed inset-0 z-50 bg-plum/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
     <div class="bg-cream w-full max-w-3xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[94vh] flex flex-col my-auto">
-      <!-- Header -->
       <div class="flex items-center justify-between px-5 py-4 border-b border-petal bg-white shrink-0">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-full bg-blush text-rosegoldDark flex items-center justify-center font-serif-display font-bold text-lg" id="accAvatar">R</div>
@@ -431,7 +362,7 @@
         <button onclick="closeAccountModal()" class="p-2 rounded-full hover:bg-blush text-plum"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- AUTH VIEW (Shown when logged out) -->
+      <!-- AUTH VIEW -->
       <div id="accAuthView" class="p-6 max-w-md mx-auto w-full space-y-4">
         <div class="flex p-1 rounded-xl bg-blush border border-petal">
           <button type="button" id="authTabIn" onclick="setAuthMode('signin')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-white text-plum shadow-sm">Sign In</button>
@@ -461,15 +392,13 @@
           <div class="flex-grow border-t border-petal"></div>
         </div>
 
-        <button type="button" onclick="handleGoogleSignIn()" class="w-full py-3 rounded-xl bg-white hover:bg-blush border border-petal text-plum font-semibold text-xs flex items-center justify-center gap-2 transition shadow-sm">
-          <i data-lucide="chrome" class="w-4 h-4 text-rosegoldDark"></i>
-          Continue with Google
+        <button type="button" onclick="handleGoogleSignIn(this)" class="w-full py-3 rounded-xl bg-white hover:bg-blush border border-petal text-plum font-semibold text-xs flex items-center justify-center gap-2 transition shadow-sm">
+          <i data-lucide="chrome" class="w-4 h-4 text-rosegoldDark"></i> Continue with Google
         </button>
       </div>
 
-      <!-- LOGGED-IN ACCOUNT TABS VIEW -->
+      <!-- LOGGED-IN VIEW -->
       <div id="accLoggedInView" class="hidden flex-1 flex flex-col overflow-hidden">
-        <!-- Tab Bar -->
         <div class="flex items-center gap-1.5 px-5 py-3 bg-blush/50 border-b border-petal overflow-x-auto no-scrollbar shrink-0">
           <button onclick="switchAccountTab('profile')" data-tab="profile" class="acc-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">Profile</button>
           <button onclick="switchAccountTab('addresses')" data-tab="addresses" class="acc-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">Saved Addresses</button>
@@ -477,12 +406,11 @@
           <button onclick="switchAccountTab('kyc')" data-tab="kyc" class="acc-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
             KYC Verification <span id="tabKycDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           </button>
-          <button onclick="handleUserSignOut()" class="ml-auto shrink-0 px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition">Sign Out</button>
+          <button onclick="handleUserSignOut(this)" class="ml-auto shrink-0 px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition">Sign Out</button>
         </div>
 
-        <!-- Tab Panels Container -->
         <div class="overflow-y-auto p-5 sm:p-6 flex-1">
-          <!-- TAB 1: PROFILE -->
+          <!-- PROFILE -->
           <div id="panel-profile" class="acc-panel space-y-4 max-w-xl">
             <h4 class="font-serif-display text-lg font-bold text-plum">Personal Details</h4>
             <form onsubmit="saveUserProfile(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -508,7 +436,7 @@
             </form>
           </div>
 
-          <!-- TAB 2: SAVED ADDRESSES -->
+          <!-- ADDRESSES -->
           <div id="panel-addresses" class="acc-panel hidden space-y-5">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <form onsubmit="addUserAddress(event)" class="bg-white p-4 rounded-2xl border border-petal space-y-3 h-fit">
@@ -519,7 +447,6 @@
                 <textarea id="addrFull" rows="2" required placeholder="House/Flat No, Street, Landmark, City, PIN" class="w-full px-3 py-2 rounded-xl bg-cream border border-petal text-xs"></textarea>
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-plum hover:bg-rosegoldDark text-white text-xs font-bold transition">Save Address</button>
               </form>
-
               <div class="space-y-3">
                 <h4 class="font-serif-display text-base font-bold text-plum">Your Saved Addresses</h4>
                 <div id="savedAddressesList" class="space-y-2.5">
@@ -529,7 +456,7 @@
             </div>
           </div>
 
-          <!-- TAB 3: MY RENTALS -->
+          <!-- RENTALS -->
           <div id="panel-rentals" class="acc-panel hidden space-y-4">
             <h4 class="font-serif-display text-lg font-bold text-plum">My Rental Bookings</h4>
             <div id="myRentalsList" class="space-y-3">
@@ -537,7 +464,7 @@
             </div>
           </div>
 
-          <!-- TAB 4: KYC VERIFICATION (GALLERY ID + STRICT LIVE CAMERA SELFIE) -->
+          <!-- KYC -->
           <div id="panel-kyc" class="acc-panel hidden space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-white border border-petal">
               <div>
@@ -548,7 +475,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <!-- Step 1: Govt ID from Gallery -->
               <div class="bg-white p-4 rounded-2xl border border-petal space-y-3">
                 <span class="text-xs font-bold uppercase tracking-wider text-rosegoldDark">Step 1: Aadhaar / Govt ID (Gallery)</span>
                 <select id="kycIdType" class="w-full px-3 py-2 rounded-xl bg-cream border border-petal text-xs font-semibold">
@@ -566,14 +492,11 @@
                 <img id="kycIdPreview" src="" alt="ID Preview" class="hidden w-full h-40 object-cover rounded-xl border border-petal" />
               </div>
 
-              <!-- Step 2: Live Camera Selfie ONLY (No Gallery Option) -->
               <div class="bg-white p-4 rounded-2xl border border-petal space-y-3">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold uppercase tracking-wider text-rosegoldDark">Step 2: Live Selfie (Camera Only)</span>
                   <span class="text-[10px] font-semibold text-plumMuted bg-blush px-2 py-0.5 rounded-full">No Gallery</span>
                 </div>
-
-                <!-- Live Video Feed -->
                 <div class="relative rounded-2xl overflow-hidden bg-plum/90 aspect-[4/3] flex items-center justify-center">
                   <video id="kycVideo" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
                   <img id="kycSelfiePreview" src="" alt="Selfie Preview" class="hidden w-full h-full object-cover" />
@@ -582,10 +505,7 @@
                     <p class="text-xs font-medium">Tap "Open Camera" to take a live selfie</p>
                   </div>
                 </div>
-
                 <canvas id="kycCanvas" class="hidden"></canvas>
-
-                <!-- Camera Controls -->
                 <div class="flex flex-wrap gap-2">
                   <button type="button" id="btnOpenCamera" onclick="startKycCamera()" class="flex-1 py-2 px-3 rounded-xl bg-plum hover:bg-rosegoldDark text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
                     <i data-lucide="camera" class="w-3.5 h-3.5"></i> Open Camera
@@ -593,15 +513,13 @@
                   <button type="button" id="btnSwitchCamera" onclick="switchKycCamera()" class="hidden py-2 px-3 rounded-xl bg-blush hover:bg-petal text-plum text-xs font-bold border border-petal transition flex items-center gap-1">
                     <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Switch Camera
                   </button>
-                  <button type="button" id="btnCaptureSelfie" onclick="captureKycSelfie()" class="hidden flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
-                    Capture Selfie
-                  </button>
+                  <button type="button" id="btnCaptureSelfie" onclick="captureKycSelfie()" class="hidden flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Capture Selfie</button>
                 </div>
                 <p id="kycCameraErr" class="hidden text-[11px] text-rose-600 font-semibold"></p>
               </div>
             </div>
 
-            <button id="btnSubmitKyc" type="button" onclick="submitKycVerification()" class="w-full py-3.5 rounded-2xl bg-plum hover:bg-rosegoldDark text-white text-sm font-bold shadow-glow transition">
+            <button id="btnSubmitKyc" type="button" onclick="submitKycVerification(this)" class="w-full py-3.5 rounded-2xl bg-plum hover:bg-rosegoldDark text-white text-sm font-bold shadow-glow transition">
               Submit KYC for Admin Approval
             </button>
           </div>
@@ -610,10 +528,9 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: 3-WAY CUSTOMER SUPPORT ==================== -->
+  <!-- MODAL 3: SUPPORT -->
   <div id="supportModal" class="hidden fixed inset-0 z-50 bg-plum/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-cream w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
-      <!-- Header -->
       <div class="px-5 py-4 bg-white border-b border-petal flex items-center justify-between shrink-0">
         <div>
           <h3 class="font-serif-display text-lg font-bold text-plum">Rentokart Support</h3>
@@ -622,7 +539,6 @@
         <button onclick="closeSupportModal()" class="p-2 rounded-full hover:bg-blush text-plum"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- Direct WhatsApp & Instagram Buttons -->
       <div class="p-4 bg-blush/50 border-b border-petal grid grid-cols-2 gap-2.5 shrink-0">
         <button onclick="openWhatsAppSupport()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
           <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Us
@@ -632,62 +548,40 @@
         </button>
       </div>
 
-      <!-- In-App Live Support Chat -->
       <div class="flex-1 flex flex-col overflow-hidden min-h-[280px]">
         <div class="px-4 py-2 bg-white/80 border-b border-petal text-[11px] font-semibold text-plumMuted flex items-center justify-between">
           <span>In-App Live Chat with Admin</span>
           <span class="inline-flex items-center gap-1 text-emerald-600"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Online</span>
         </div>
-
         <div id="supportMessagesList" class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-cream">
           <div class="text-center text-xs text-plumMuted py-6">Send a message below—our admin team replies live!</div>
         </div>
-
         <form onsubmit="sendSupportMessage(event)" class="p-3 bg-white border-t border-petal flex items-center gap-2 shrink-0">
           <input id="supportMsgInput" type="text" required placeholder="Type your message..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-blush/50 border border-petal text-xs text-plum focus:outline-none focus:border-rosegold" />
-          <button type="submit" class="p-2.5 rounded-xl bg-plum hover:bg-rosegoldDark text-white transition">
-            <i data-lucide="send" class="w-4 h-4"></i>
-          </button>
+          <button type="submit" class="p-2.5 rounded-xl bg-plum hover:bg-rosegoldDark text-white transition"><i data-lucide="send" class="w-4 h-4"></i></button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <!-- TOAST -->
   <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[110] px-5 py-3 rounded-full bg-plum text-white text-xs font-semibold shadow-xl flex items-center gap-2 toast-anim">
     <i data-lucide="sparkles" class="w-4 h-4 text-petal"></i>
     <span id="toastMsg">Done</span>
   </div>
 
-  <!-- ==================== FIREBASE V10 & STOREFRONT LOGIC ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged,
-      updateProfile
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, updateProfile
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      addDoc,
-      getDoc,
-      getDocs,
-      onSnapshot,
-      query,
-      where,
-      orderBy,
-      serverTimestamp
+      getFirestore, collection, doc, setDoc, addDoc, getDoc, getDocs,
+      onSnapshot, query, where, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ==================== 1. FIREBASE CONFIG ====================
+    // ==================== 1. FIREBASE ====================
     const firebaseConfig = {
       apiKey: "AIzaSyA3kF4fyGK9tgG61UFsvSIBVMlvF2Qk0M8",
       authDomain: "lavanyam-a99c2.firebaseapp.com",
@@ -702,74 +596,19 @@
     const db = getFirestore(app);
     const googleProvider = new GoogleAuthProvider();
 
-    // ==================== 2. CURATED FALLBACK DEMO DRESSES ====================
+    // ==================== 2. DEMO FALLBACK ====================
     const DEMO_DRESSES = [
-      {
-        id: "demo-haldi-1",
-        name: "Marigold Mirror-Work Haldi Lehenga",
-        occasion: "Haldi",
-        rentPrice: 1499,
-        deposit: 1500,
-        sizes: ["XS", "S", "M", "L"],
-        outOfRent: false,
-        modelNote: "Model is 5'4\" wearing Size S",
-        description: "Sunlit mustard georgette lehenga with delicate mirror work and tassel blouse.",
-        images: ["https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80"]
-      },
-      {
-        id: "demo-mehendi-2",
-        name: "Emerald Organza Ruffle Saree",
-        occasion: "Mehendi",
-        rentPrice: 1299,
-        deposit: 1000,
-        sizes: ["S", "M", "L", "XL"],
-        outOfRent: false,
-        modelNote: "Model is 5'5\" wearing Size M",
-        description: "Pre-draped emerald green organza ruffle saree with pearl-strap blouse.",
-        images: ["https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80"]
-      },
-      {
-        id: "demo-cocktail-3",
-        name: "Champagne Sequin Draped Gown",
-        occasion: "Cocktail",
-        rentPrice: 1899,
-        deposit: 1500,
-        sizes: ["XS", "S", "M", "L"],
-        outOfRent: false,
-        modelNote: "Model is 5'6\" wearing Size S",
-        description: "Floor-sweeping champagne shimmer gown with sweetheart neckline.",
-        images: ["https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80"]
-      },
-      {
-        id: "demo-date-4",
-        name: "Velvet Wine Corset Midi Dress",
-        occasion: "Date Night",
-        rentPrice: 999,
-        deposit: 1000,
-        sizes: ["XS", "S", "M"],
-        outOfRent: false,
-        modelNote: "Model is 5'4\" wearing Size XS",
-        description: "Structured wine-red satin corset dress with effortless elegance.",
-        images: ["https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"]
-      },
-      {
-        id: "demo-fest-5",
-        name: "Ivory Pearl Cape Indo-Western Set",
-        occasion: "College Fest",
-        rentPrice: 1399,
-        deposit: 1200,
-        sizes: ["XS", "S", "M", "L"],
-        outOfRent: false,
-        modelNote: "Model is 5'5\" wearing Size S",
-        description: "Flowy ivory palazzo set with pearl-encrusted crop top and sheer cape.",
-        images: ["https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80"]
-      }
+      { id: "demo-haldi-1", name: "Marigold Mirror-Work Haldi Lehenga", occasion: "Haldi", rentPrice: 1499, deposit: 1500, sizes: ["XS","S","M","L"], outOfRent: false, modelNote: 'Model is 5\'4" wearing Size S', description: "Sunlit mustard georgette lehenga with delicate mirror work and tassel blouse.", images: ["https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80"] },
+      { id: "demo-mehendi-2", name: "Emerald Organza Ruffle Saree", occasion: "Mehendi", rentPrice: 1299, deposit: 1000, sizes: ["S","M","L","XL"], outOfRent: false, modelNote: 'Model is 5\'5" wearing Size M', description: "Pre-draped emerald green organza ruffle saree with pearl-strap blouse.", images: ["https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80"] },
+      { id: "demo-cocktail-3", name: "Champagne Sequin Draped Gown", occasion: "Cocktail", rentPrice: 1899, deposit: 1500, sizes: ["XS","S","M","L"], outOfRent: false, modelNote: 'Model is 5\'6" wearing Size S', description: "Floor-sweeping champagne shimmer gown with sweetheart neckline.", images: ["https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80"] },
+      { id: "demo-date-4", name: "Velvet Wine Corset Midi Dress", occasion: "Date Night", rentPrice: 999, deposit: 1000, sizes: ["XS","S","M"], outOfRent: false, modelNote: 'Model is 5\'4" wearing Size XS', description: "Structured wine-red satin corset dress with effortless elegance.", images: ["https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"] },
+      { id: "demo-fest-5", name: "Ivory Pearl Cape Indo-Western Set", occasion: "College Fest", rentPrice: 1399, deposit: 1200, sizes: ["XS","S","M","L"], outOfRent: false, modelNote: 'Model is 5\'5" wearing Size S', description: "Flowy ivory palazzo set with pearl-encrusted crop top and sheer cape.", images: ["https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=800&q=80"] }
     ];
 
-    const OCCASIONS = ["All", "Haldi", "Mehendi", "Cocktail", "Date Night", "College Fest"];
+    const OCCASIONS = ["All", "Haldi", "Mehendi", "Cocktail", "Date Night", "College Fest", "Wedding"];
 
-    // ==================== 3. APP STATE ====================
-    let state = {
+    // ==================== 3. STATE ====================
+    const state = {
       settings: {
         maintenanceMode: false,
         announcementText: "✨ Free Steam Dry-Cleaning on Every Rental • Use code FIRST15 for 15% OFF",
@@ -787,30 +626,26 @@
       user: null,
       userProfile: { fullName: "", phone: "", altPhone: "", addresses: [] },
       authMode: "signin",
-      // Booking modal
       activeProduct: null,
       activeProductBookings: [],
       selectedSize: "S",
       isDateAvailable: false,
       appliedCoupon: null,
-      // KYC Camera state
       kycIdBase64: "",
       kycSelfieBase64: "",
       kycStream: null,
       kycFacingMode: "user",
-      // Support chat
       supportUnsub: null,
+      userUnsubs: [],
       guestChatId: localStorage.getItem("rk_guest_chat_id") || ("guest_" + Math.random().toString(36).slice(2, 10))
     };
     localStorage.setItem("rk_guest_chat_id", state.guestChatId);
 
     // ==================== 4. HELPERS ====================
     function esc(s) {
-      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
-    function inr(n) {
-      return "₹" + Number(n || 0).toLocaleString("en-IN");
-    }
+    function inr(n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); }
     function addDays(dateStr, days) {
       const d = new Date(dateStr + "T00:00:00");
       d.setDate(d.getDate() + days);
@@ -819,15 +654,42 @@
     function diffDays(startStr, endStr) {
       const a = new Date(startStr + "T00:00:00");
       const b = new Date(endStr + "T00:00:00");
-      return Math.max(1, Math.round((b - a) / (1000 * 60 * 60 * 24)));
+      return Math.max(1, Math.round((b - a) / 86400000));
     }
     function getProductImages(p) {
       if (Array.isArray(p.images) && p.images.length) return p.images;
       if (p.image) return [p.image];
       return ["https://placehold.co/600x800/FDF2F5/B36671?text=Rentokart"];
     }
-    function getRentPrice(p) {
-      return Number(p.rentPrice ?? p.rent3Days ?? 999);
+    function getRentPrice(p) { return Number(p.rentPrice ?? p.rent3Days ?? 999); }
+    function isOutOfRent(p) { return p.outOfRent === true || p.inStock === false; }
+    function friendlyErr(err) {
+      if (err?.code === "permission-denied") return "Permission denied. Firestore rules check karein.";
+      return "Error: " + (err?.code || err?.message || "unknown");
+    }
+
+    // Button ko double-click se bachata hai aur process khatam hone tak loading dikhata hai
+    async function busy(btn, label, fn) {
+      if (btn && btn.dataset.busy) return;
+      const old = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.dataset.busy = "1";
+        btn.disabled = true;
+        btn.textContent = label;
+      }
+      try {
+        await fn();
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyErr(err));
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = old;
+          delete btn.dataset.busy;
+          lucide.createIcons();
+        }
+      }
     }
 
     let toastTimer;
@@ -839,26 +701,24 @@
       toastTimer = setTimeout(() => t.classList.add("hidden"), 3000);
     }
 
-    // ==================== 5. REAL-TIME STOREFRONT SYNC ====================
+    // ==================== 5. LIVE STOREFRONT SYNC ====================
     function initStorefrontListeners() {
-      // Live settings/storefront listener
       onSnapshot(doc(db, "settings", "storefront"), (snap) => {
         if (snap.exists()) {
           const d = snap.data();
           state.settings = {
             ...state.settings,
             maintenanceMode: !!d.maintenanceMode,
-            announcementText: d.announcementText || d.announcementBar || state.settings.announcementText,
+            announcementText: d.announcementText || state.settings.announcementText,
             heroTitle: d.heroTitle || state.settings.heroTitle,
             heroSubtitle: d.heroSubtitle || state.settings.heroSubtitle,
-            deliveryFee: Number(d.deliveryFee ?? d.deliveryCharge ?? 149),
-            cleaningBufferDays: Number(d.cleaningBufferDays ?? d.dryCleaningBufferDays ?? 2)
+            deliveryFee: Number(d.deliveryFee ?? 149),
+            cleaningBufferDays: Number(d.cleaningBufferDays ?? 2)
           };
           applySettingsUI();
         }
       }, (err) => console.warn("Settings sync:", err.code));
 
-      // Live products listener
       onSnapshot(collection(db, "products"), (snap) => {
         const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         state.products = list.length > 0 ? list : DEMO_DRESSES;
@@ -877,7 +737,7 @@
       document.getElementById("heroSubtitle").textContent = s.heroSubtitle;
     }
 
-    // ==================== 6. CATALOG RENDERING ====================
+    // ==================== 6. CATALOG ====================
     function renderOccasionPills() {
       document.getElementById("occasionPills").innerHTML = OCCASIONS.map((occ) => {
         const active = state.selectedOccasion === occ;
@@ -912,12 +772,12 @@
         empty.classList.remove("hidden");
         return;
       }
-
       empty.classList.add("hidden");
+
       grid.innerHTML = items.map((p) => {
         const imgs = getProductImages(p);
         const isFav = state.wishlist.includes(p.id);
-        const isOut = p.outOfRent === true || p.inStock === false;
+        const isOut = isOutOfRent(p);
         const sizes = (p.sizes && p.sizes.length) ? p.sizes : ["S", "M", "L"];
 
         return `
@@ -928,11 +788,7 @@
               <button type="button" onclick="event.stopPropagation(); toggleWishlist('${esc(p.id)}')" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center shadow-sm ${isFav ? "text-rose-500" : "text-plumMuted"}">
                 <i data-lucide="heart" class="w-4 h-4 ${isFav ? "fill-rose-500" : ""}"></i>
               </button>
-              ${isOut ? `
-                <div class="absolute inset-0 bg-plum/45 flex items-center justify-center">
-                  <span class="px-3.5 py-1.5 rounded-full bg-white text-plum font-bold text-[11px] uppercase tracking-widest shadow-md">Out of Rent</span>
-                </div>
-              ` : ""}
+              ${isOut ? `<div class="absolute inset-0 bg-plum/45 flex items-center justify-center"><span class="px-3.5 py-1.5 rounded-full bg-white text-plum font-bold text-[11px] uppercase tracking-widest shadow-md">Out of Rent</span></div>` : ""}
             </div>
             <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between">
               <div>
@@ -949,13 +805,12 @@
                 <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${isOut ? "bg-rose-50 text-rose-600" : "bg-blush text-plum"}">${isOut ? "Unavailable" : "Rent Now"}</span>
               </div>
             </div>
-          </article>
-        `;
+          </article>`;
       }).join("");
       lucide.createIcons();
     }
 
-    // ==================== 7. BOOKING & AVAILABILITY MODAL ====================
+    // ==================== 7. BOOKING ====================
     window.openBookingModal = async function (productId) {
       const p = state.products.find((x) => x.id === productId);
       if (!p) return;
@@ -963,9 +818,9 @@
       state.activeProduct = p;
       state.appliedCoupon = null;
       state.selectedSize = (p.sizes && p.sizes[0]) || "S";
-      const isOut = p.outOfRent === true || p.inStock === false;
-
+      const isOut = isOutOfRent(p);
       const imgs = getProductImages(p);
+
       document.getElementById("bmOccasion").textContent = p.occasion || "Designer";
       document.getElementById("bmMainImg").src = imgs[0];
       document.getElementById("bmOutOfRentOverlay").classList.toggle("hidden", !isOut);
@@ -973,28 +828,24 @@
       document.getElementById("bmRentPrice").textContent = inr(getRentPrice(p));
       document.getElementById("bmDepositBadge").textContent = `Deposit: ${inr(p.deposit || 1500)}`;
       document.getElementById("bmDesc").textContent = p.description || "Curated designer piece, dry-cleaned before delivery.";
-      document.getElementById("bmModelNote").textContent = p.modelNote || "Model is 5'5\" wearing Size S";
+      document.getElementById("bmModelNote").textContent = p.modelNote || 'Model is 5\'5" wearing Size S';
       document.getElementById("bmBufferNote").textContent = `+${state.settings.cleaningBufferDays}d dry-cleaning buffer`;
 
-      // Thumbnails
       document.getElementById("bmThumbs").innerHTML = imgs.map((src, i) => `
         <button type="button" onclick="document.getElementById('bmMainImg').src='${esc(src)}'" class="w-14 h-16 rounded-xl overflow-hidden border-2 ${i === 0 ? "border-rosegold" : "border-petal"} shrink-0">
           <img src="${esc(src)}" class="w-full h-full object-cover" />
-        </button>
-      `).join("");
+        </button>`).join("");
 
-      // Sizes
       renderBookingSizes();
 
-      // Default dates
-      const tomorrow = addDays(new Date().toISOString().split("T")[0], 1);
-      const endDef = addDays(tomorrow, 3);
+      const today = new Date().toISOString().split("T")[0];
+      const tomorrow = addDays(today, 1);
       const startEl = document.getElementById("bmStartDate");
       const endEl = document.getElementById("bmEndDate");
       startEl.min = tomorrow;
       startEl.value = tomorrow;
       endEl.min = addDays(tomorrow, 1);
-      endEl.value = endDef;
+      endEl.value = addDays(tomorrow, 3);
 
       document.getElementById("bmCouponInput").value = "";
       document.getElementById("bmCouponMsg").classList.add("hidden");
@@ -1005,11 +856,9 @@
       document.body.style.overflow = "hidden";
       lucide.createIcons();
 
-      // Fetch live bookings for availability
       state.activeProductBookings = [];
       try {
-        const q = query(collection(db, "bookings"), where("productId", "==", p.id));
-        const snap = await getDocs(q);
+        const snap = await getDocs(query(collection(db, "bookings"), where("productId", "==", p.id)));
         snap.forEach((d) => {
           const b = d.data();
           if (b.status !== "cancelled" && b.status !== "rejected") state.activeProductBookings.push(b);
@@ -1025,15 +874,14 @@
       document.getElementById("bmSizeSelector").innerHTML = sizes.map((sz) => `
         <button type="button" onclick="selectBookingSize('${esc(sz)}')" class="w-10 h-10 rounded-xl text-xs font-bold border transition ${
           state.selectedSize === sz ? "bg-plum text-white border-plum" : "bg-white text-plum border-petal hover:border-rosegold"
-        }">${esc(sz)}</button>
-      `).join("");
+        }">${esc(sz)}</button>`).join("");
     }
     window.selectBookingSize = (sz) => { state.selectedSize = sz; renderBookingSizes(); };
 
     function populateBookingAddresses() {
       const sel = document.getElementById("bmAddressSelect");
       const addrs = state.userProfile.addresses || [];
-      let html = addrs.map((a, idx) => `<option value="${idx}">${esc(a.label)} — ${esc(a.address.slice(0, 40))}...</option>`).join("");
+      let html = addrs.map((a, idx) => `<option value="${idx}">${esc(a.label)} — ${esc((a.address || "").slice(0, 40))}...</option>`).join("");
       html += `<option value="manual">Enter address manually</option>`;
       sel.innerHTML = html;
       if (addrs.length > 0) {
@@ -1052,19 +900,22 @@
       document.getElementById("bmManualAddressWrap").classList.toggle("hidden", !isManual);
     };
 
+    function setSubmitState(enabled) {
+      const btn = document.getElementById("bmSubmitBtn");
+      btn.disabled = !enabled;
+      btn.classList.toggle("opacity-50", !enabled);
+      btn.classList.toggle("cursor-not-allowed", !enabled);
+    }
+
     function checkBookingAvailability() {
       const p = state.activeProduct;
       const box = document.getElementById("bmAvailabilityBox");
-      const btn = document.getElementById("bmSubmitBtn");
-      const isOut = p.outOfRent === true || p.inStock === false;
 
-      if (isOut) {
+      if (isOutOfRent(p)) {
         state.isDateAvailable = false;
         box.className = "text-xs font-semibold px-3 py-2 rounded-xl border bg-rose-50 text-rose-700 border-rose-200";
         box.textContent = "This outfit is currently marked Out of Rent by the boutique.";
-        box.classList.remove("hidden");
-        btn.disabled = true;
-        btn.classList.add("opacity-50", "cursor-not-allowed");
+        setSubmitState(false);
         return;
       }
 
@@ -1075,52 +926,41 @@
         box.className = "text-xs font-semibold px-3 py-2 rounded-xl border bg-amber-50 text-amber-700 border-amber-200";
         box.textContent = "Return date must be after start date.";
         box.classList.remove("hidden");
-        btn.disabled = true;
-        btn.classList.add("opacity-50", "cursor-not-allowed");
+        setSubmitState(false);
         return;
       }
 
       const buf = state.settings.cleaningBufferDays || 2;
       const bufferEnd = addDays(end, buf);
-      let conflict = false;
-      for (const b of state.activeProductBookings) {
+      const conflict = state.activeProductBookings.some((b) => {
         const bStart = b.startDate;
         const bBufEnd = b.bufferEndDate || addDays(b.endDate, buf);
-        if (bStart && bBufEnd && start <= bBufEnd && bufferEnd >= bStart) {
-          conflict = true;
-          break;
-        }
-      }
+        return bStart && bBufEnd && start <= bBufEnd && bufferEnd >= bStart;
+      });
 
       if (conflict) {
         state.isDateAvailable = false;
         box.className = "text-xs font-semibold px-3 py-2 rounded-xl border bg-rose-50 text-rose-700 border-rose-200";
         box.textContent = "Selected dates overlap with an existing rental or dry-cleaning buffer. Please choose different dates.";
-        btn.disabled = true;
-        btn.classList.add("opacity-50", "cursor-not-allowed");
+        setSubmitState(false);
       } else {
         state.isDateAvailable = true;
         box.className = "text-xs font-semibold px-3 py-2 rounded-xl border bg-emerald-50 text-emerald-700 border-emerald-200";
         box.textContent = `Available! Reserved for ${diffDays(start, end)} days (+${buf}d dry-cleaning buffer).`;
-        btn.disabled = false;
-        btn.classList.remove("opacity-50", "cursor-not-allowed");
+        setSubmitState(true);
       }
       box.classList.remove("hidden");
     }
 
-    function updateBookingTotals() {
+    function calcTotals() {
       const p = state.activeProduct;
-      if (!p) return;
       const start = document.getElementById("bmStartDate").value;
       const end = document.getElementById("bmEndDate").value;
       const days = (start && end && end > start) ? diffDays(start, end) : 3;
-
       const baseRent = getRentPrice(p);
-      const extraDays = Math.max(0, days - 3);
-      const rent = baseRent + extraDays * Math.round(baseRent * 0.2);
+      const rent = baseRent + Math.max(0, days - 3) * Math.round(baseRent * 0.2);
       const deposit = Number(p.deposit || 1500);
       const delivery = Number(state.settings.deliveryFee ?? 149);
-
       let discount = 0;
       if (state.appliedCoupon) {
         discount = state.appliedCoupon.discountPercent
@@ -1128,14 +968,19 @@
           : Math.min(rent, Number(state.appliedCoupon.discountAmount || 0));
       }
       const total = Math.max(0, rent + deposit + delivery - discount);
+      return { days, rent, deposit, delivery, discount, total };
+    }
 
-      document.getElementById("bmDaysCount").textContent = days;
-      document.getElementById("bmSumRent").textContent = inr(rent);
-      document.getElementById("bmSumDeposit").textContent = inr(deposit);
-      document.getElementById("bmSumDelivery").textContent = delivery === 0 ? "FREE" : inr(delivery);
-      document.getElementById("bmSumDiscountRow").classList.toggle("hidden", discount <= 0);
-      document.getElementById("bmSumDiscount").textContent = `-${inr(discount)}`;
-      document.getElementById("bmSumTotal").textContent = inr(total);
+    function updateBookingTotals() {
+      if (!state.activeProduct) return;
+      const t = calcTotals();
+      document.getElementById("bmDaysCount").textContent = t.days;
+      document.getElementById("bmSumRent").textContent = inr(t.rent);
+      document.getElementById("bmSumDeposit").textContent = inr(t.deposit);
+      document.getElementById("bmSumDelivery").textContent = t.delivery === 0 ? "FREE" : inr(t.delivery);
+      document.getElementById("bmSumDiscountRow").classList.toggle("hidden", t.discount <= 0);
+      document.getElementById("bmSumDiscount").textContent = `-${inr(t.discount)}`;
+      document.getElementById("bmSumTotal").textContent = inr(t.total);
     }
 
     window.applyBookingCoupon = async function () {
@@ -1146,110 +991,80 @@
       msg.className = "text-[11px] mt-1 font-semibold text-plumMuted";
       msg.textContent = "Checking promo code...";
 
+      let found = null;
       try {
-        const q = query(collection(db, "coupons"), where("code", "==", code));
-        const snap = await getDocs(q);
-        let found = null;
+        const snap = await getDocs(query(collection(db, "coupons"), where("code", "==", code)));
         snap.forEach((d) => { if (d.data().active !== false) found = d.data(); });
-        if (found) {
-          state.appliedCoupon = found;
-          msg.className = "text-[11px] mt-1 font-semibold text-emerald-700";
-          msg.textContent = `Coupon ${code} applied!`;
-          updateBookingTotals();
-          return;
-        }
       } catch (e) { console.warn("Coupon check:", e.code); }
 
-      if (code === "FIRST15") {
-        state.appliedCoupon = { code: "FIRST15", discountPercent: 15 };
+      if (!found && code === "FIRST15") found = { code: "FIRST15", discountPercent: 15 };
+
+      if (found) {
+        state.appliedCoupon = found;
         msg.className = "text-[11px] mt-1 font-semibold text-emerald-700";
-        msg.textContent = "Welcome code FIRST15 applied (15% off)!";
-        updateBookingTotals();
+        msg.textContent = `Coupon ${code} applied!`;
       } else {
         state.appliedCoupon = null;
         msg.className = "text-[11px] mt-1 font-semibold text-rose-600";
         msg.textContent = "Invalid or expired coupon.";
-        updateBookingTotals();
       }
+      updateBookingTotals();
     };
 
-    window.submitRentalBooking = async function () {
-      if (!state.isDateAvailable) return;
-      const p = state.activeProduct;
-      const startDate = document.getElementById("bmStartDate").value;
-      const endDate = document.getElementById("bmEndDate").value;
-      const bufferEndDate = addDays(endDate, state.settings.cleaningBufferDays || 2);
+    window.submitRentalBooking = function (btn) {
+      return busy(btn, "Confirming booking...", async () => {
+        if (!state.isDateAvailable) return;
+        const p = state.activeProduct;
+        const startDate = document.getElementById("bmStartDate").value;
+        const endDate = document.getElementById("bmEndDate").value;
+        const bufferEndDate = addDays(endDate, state.settings.cleaningBufferDays || 2);
 
-      const selVal = document.getElementById("bmAddressSelect").value;
-      let customerName, customerPhone, deliveryAddress;
-      if (selVal === "manual") {
-        customerName = document.getElementById("bmCustomerName").value.trim();
-        customerPhone = document.getElementById("bmCustomerPhone").value.trim();
-        deliveryAddress = document.getElementById("bmManualAddress").value.trim();
-      } else {
-        const addr = (state.userProfile.addresses || [])[Number(selVal)];
-        customerName = addr?.name || state.userProfile.fullName || "";
-        customerPhone = addr?.phone || state.userProfile.phone || "";
-        deliveryAddress = addr?.address || "";
-      }
+        const selVal = document.getElementById("bmAddressSelect").value;
+        let customerName, customerPhone, deliveryAddress;
+        if (selVal === "manual") {
+          customerName = document.getElementById("bmCustomerName").value.trim();
+          customerPhone = document.getElementById("bmCustomerPhone").value.trim();
+          deliveryAddress = document.getElementById("bmManualAddress").value.trim();
+        } else {
+          const addr = (state.userProfile.addresses || [])[Number(selVal)];
+          customerName = addr?.name || state.userProfile.fullName || "";
+          customerPhone = addr?.phone || state.userProfile.phone || "";
+          deliveryAddress = addr?.address || "";
+        }
 
-      if (!customerName || !customerPhone || !deliveryAddress) {
-        showToast("Please complete your name, phone & delivery address.");
-        return;
-      }
+        if (!customerName || !customerPhone || !deliveryAddress) {
+          showToast("Please name, phone aur delivery address bharein.");
+          return;
+        }
 
-      const btn = document.getElementById("bmSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "Confirming booking...";
+        const t = calcTotals();
+        await addDoc(collection(db, "bookings"), {
+          productId: p.id,
+          productName: p.name,
+          productImage: getProductImages(p)[0],
+          size: state.selectedSize,
+          startDate,
+          endDate,
+          bufferEndDate,
+          rentAmount: t.rent,
+          depositAmount: t.deposit,
+          deliveryCharge: t.delivery,
+          discountAmount: t.discount,
+          totalPayable: t.total,
+          customerName,
+          customerPhone,
+          deliveryAddress,
+          userId: state.user ? state.user.uid : "guest",
+          customerEmail: state.user ? state.user.email : "guest",
+          status: "pending",
+          depositStatus: "held",
+          createdAt: serverTimestamp()
+        });
 
-      const days = diffDays(startDate, endDate);
-      const baseRent = getRentPrice(p);
-      const rentAmount = baseRent + Math.max(0, days - 3) * Math.round(baseRent * 0.2);
-      const depositAmount = Number(p.deposit || 1500);
-      const deliveryCharge = Number(state.settings.deliveryFee ?? 149);
-      let discountAmount = 0;
-      if (state.appliedCoupon) {
-        discountAmount = state.appliedCoupon.discountPercent
-          ? Math.round((rentAmount * state.appliedCoupon.discountPercent) / 100)
-          : Math.min(rentAmount, Number(state.appliedCoupon.discountAmount || 0));
-      }
-      const totalPayable = Math.max(0, rentAmount + depositAmount + deliveryCharge - discountAmount);
-
-      const payload = {
-        productId: p.id,
-        productName: p.name,
-        productImage: getProductImages(p)[0],
-        size: state.selectedSize,
-        startDate,
-        endDate,
-        bufferEndDate,
-        rentAmount,
-        depositAmount,
-        deliveryCharge,
-        discountAmount,
-        totalPayable,
-        customerName,
-        customerPhone,
-        deliveryAddress,
-        userId: state.user ? state.user.uid : "guest",
-        customerEmail: state.user ? state.user.email : "guest",
-        status: "pending",
-        depositStatus: "held",
-        createdAt: serverTimestamp()
-      };
-
-      try {
-        await addDoc(collection(db, "bookings"), payload);
-        showToast("Booking confirmed! Track it in My Rentals 🎉");
         closeBookingModal();
+        showToast("Booking confirmed! My Rentals me track karein 🎉");
         if (state.user) openAccountModal("rentals");
-      } catch (err) {
-        showToast("Booking failed: " + err.code);
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<span>Confirm Rental Booking</span><i data-lucide="arrow-right" class="w-4 h-4"></i>`;
-        lucide.createIcons();
-      }
+      });
     };
 
     window.closeBookingModal = function () {
@@ -1257,9 +1072,16 @@
       document.body.style.overflow = "";
     };
 
-    // ==================== 8. USER ACCOUNT, ADDRESSES, RENTALS & LIVE CAMERA KYC ====================
+    // ==================== 8. AUTH & ACCOUNT ====================
+    function stopUserListeners() {
+      state.userUnsubs.forEach((u) => { try { u(); } catch (_) {} });
+      state.userUnsubs = [];
+    }
+
     onAuthStateChanged(auth, async (user) => {
       state.user = user;
+      stopUserListeners();
+
       if (user) {
         const first = (user.displayName || user.email || "U").split(" ")[0];
         document.getElementById("accountHeaderLabel").textContent = first;
@@ -1268,34 +1090,31 @@
         document.getElementById("accHeaderSub").textContent = user.email;
         document.getElementById("accAuthView").classList.add("hidden");
         document.getElementById("accLoggedInView").classList.remove("hidden");
-        await loadUserAccountData(user);
+        loadUserAccountData(user);
       } else {
+        state.userProfile = { fullName: "", phone: "", altPhone: "", addresses: [] };
         document.getElementById("accountHeaderLabel").textContent = "Sign In";
         document.getElementById("accAvatar").textContent = "R";
         document.getElementById("accHeaderTitle").textContent = "My Account";
         document.getElementById("accHeaderSub").textContent = "Sign in to manage profile, addresses, rentals & KYC";
         document.getElementById("accAuthView").classList.remove("hidden");
         document.getElementById("accLoggedInView").classList.add("hidden");
+        stopKycCamera();
       }
     });
 
-    async function loadUserAccountData(user) {
-      // Load profile & addresses
-      onSnapshot(doc(db, "users", user.uid), (snap) => {
-        if (snap.exists()) {
-          state.userProfile = { fullName: user.displayName || "", phone: "", altPhone: "", addresses: [], ...snap.data() };
-        } else {
-          state.userProfile = { fullName: user.displayName || "", phone: "", altPhone: "", addresses: [] };
-        }
+    function loadUserAccountData(user) {
+      state.userUnsubs.push(onSnapshot(doc(db, "users", user.uid), (snap) => {
+        const data = snap.exists() ? snap.data() : {};
+        state.userProfile = { fullName: user.displayName || "", phone: "", altPhone: "", addresses: [], ...data };
         document.getElementById("profName").value = state.userProfile.fullName || "";
         document.getElementById("profEmail").value = user.email || "";
         document.getElementById("profPhone").value = state.userProfile.phone || "";
         document.getElementById("profAltPhone").value = state.userProfile.altPhone || "";
         renderSavedAddresses();
-      });
+      }, (err) => console.warn("Profile:", err.code)));
 
-      // Live KYC status listener
-      onSnapshot(doc(db, "kyc_requests", user.uid), (snap) => {
+      state.userUnsubs.push(onSnapshot(doc(db, "kyc_requests", user.uid), (snap) => {
         const badge = document.getElementById("kycStatusBadge");
         const dot = document.getElementById("tabKycDot");
         if (!snap.exists()) {
@@ -1318,15 +1137,14 @@
           badge.className = "px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200";
           dot.className = "w-2 h-2 rounded-full bg-amber-400";
         }
-      });
+      }, (err) => console.warn("KYC:", err.code)));
 
-      // Live My Rentals listener
-      const q = query(collection(db, "bookings"), where("userId", "==", user.uid));
-      onSnapshot(q, (snap) => {
+      state.userUnsubs.push(onSnapshot(query(collection(db, "bookings"), where("userId", "==", user.uid)), (snap) => {
         const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
         const el = document.getElementById("myRentalsList");
         if (list.length === 0) {
-          el.innerHTML = `<p class="text-xs text-plumMuted py-6 text-center">You haven't booked any rentals yet.</p>`;
+          el.innerHTML = `<p class="text-xs text-plumMuted py-6 text-center">Aapne abhi tak koi rental book nahi kiya.</p>`;
           return;
         }
         el.innerHTML = list.map((b) => `
@@ -1345,9 +1163,8 @@
                 Deposit: ${esc(b.depositStatus || "held")}
               </span>
             </div>
-          </div>
-        `).join("");
-      });
+          </div>`).join("");
+      }, (err) => console.warn("Rentals:", err.code)));
     }
 
     window.openAccountModal = function (tab = "profile") {
@@ -1386,57 +1203,60 @@
 
     window.handleEmailAuth = async function (e) {
       e.preventDefault();
+      const btn = document.getElementById("authSubmitBtn");
       const email = document.getElementById("authEmail").value.trim();
       const pass = document.getElementById("authPass").value;
       const name = document.getElementById("authFullName").value.trim();
       const errEl = document.getElementById("authErr");
       errEl.classList.add("hidden");
-      try {
-        if (state.authMode === "signup") {
-          const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          if (name) await updateProfile(cred.user, { displayName: name });
-          await setDoc(doc(db, "users", cred.user.uid), { fullName: name, email, phone: "", altPhone: "", addresses: [] }, { merge: true });
-          showToast("Account created! Welcome to Rentokart ✨");
-        } else {
-          await signInWithEmailAndPassword(auth, email, pass);
-          showToast("Signed in!");
+
+      await busy(btn, state.authMode === "signup" ? "Creating account..." : "Signing in...", async () => {
+        try {
+          if (state.authMode === "signup") {
+            const cred = await createUserWithEmailAndPassword(auth, email, pass);
+            if (name) await updateProfile(cred.user, { displayName: name });
+            await setDoc(doc(db, "users", cred.user.uid), { fullName: name, email, phone: "", altPhone: "", addresses: [] }, { merge: true });
+            showToast("Account ban gaya! Rentokart me swagat hai ✨");
+          } else {
+            await signInWithEmailAndPassword(auth, email, pass);
+            showToast("Signed in!");
+          }
+        } catch (err) {
+          errEl.textContent = (err.message || "").replace("Firebase:", "").trim();
+          errEl.classList.remove("hidden");
         }
-      } catch (err) {
-        errEl.textContent = err.message.replace("Firebase:", "").trim();
-        errEl.classList.remove("hidden");
-      }
+      });
     };
 
-    window.handleGoogleSignIn = async function () {
-      try {
+    window.handleGoogleSignIn = function (btn) {
+      return busy(btn, "Opening Google...", async () => {
         const res = await signInWithPopup(auth, googleProvider);
         const u = res.user;
         await setDoc(doc(db, "users", u.uid), { fullName: u.displayName || "", email: u.email || "" }, { merge: true });
-        showToast("Signed in with Google!");
-      } catch (err) {
-        showToast("Google sign-in failed: " + err.code);
-      }
+        showToast("Google se sign-in ho gaya!");
+      });
     };
 
-    window.handleUserSignOut = async function () {
-      stopKycCamera();
-      await signOut(auth);
-      showToast("Signed out.");
+    window.handleUserSignOut = function (btn) {
+      return busy(btn, "...", async () => {
+        stopKycCamera();
+        await signOut(auth);
+        showToast("Signed out.");
+      });
     };
 
-    window.saveUserProfile = async function (e) {
+    window.saveUserProfile = function (e) {
       e.preventDefault();
       if (!state.user) return;
-      const fullName = document.getElementById("profName").value.trim();
-      const phone = document.getElementById("profPhone").value.trim();
-      const altPhone = document.getElementById("profAltPhone").value.trim();
-      try {
+      const btn = e.target.querySelector('button[type="submit"]');
+      return busy(btn, "Saving...", async () => {
+        const fullName = document.getElementById("profName").value.trim();
+        const phone = document.getElementById("profPhone").value.trim();
+        const altPhone = document.getElementById("profAltPhone").value.trim();
         await setDoc(doc(db, "users", state.user.uid), { fullName, email: state.user.email, phone, altPhone }, { merge: true });
         await updateProfile(state.user, { displayName: fullName });
-        showToast("Profile updated!");
-      } catch (err) {
-        showToast("Error: " + err.code);
-      }
+        showToast("Profile update ho gaya!");
+      });
     };
 
     function renderSavedAddresses() {
@@ -1451,67 +1271,85 @@
           <div class="flex items-center justify-between">
             <span class="font-bold text-plum">${esc(a.label)} ${a.isDefault ? `<span class="ml-1 text-[10px] bg-blush text-rosegoldDark px-2 py-0.5 rounded-full">Default</span>` : ""}</span>
             <div class="flex items-center gap-2">
-              ${!a.isDefault ? `<button onclick="setDefaultAddress(${idx})" class="text-[11px] font-semibold text-rosegoldDark hover:underline">Set Default</button>` : ""}
-              <button onclick="deleteUserAddress(${idx})" class="text-[11px] font-semibold text-rose-600 hover:underline">Delete</button>
+              ${!a.isDefault ? `<button type="button" onclick="setDefaultAddress(${idx}, this)" class="text-[11px] font-semibold text-rosegoldDark hover:underline">Set Default</button>` : ""}
+              <button type="button" onclick="deleteUserAddress(${idx}, this)" class="text-[11px] font-semibold text-rose-600 hover:underline">Delete</button>
             </div>
           </div>
           <p class="text-plumMuted">${esc(a.name)} • ${esc(a.phone)}</p>
           <p class="text-plumMuted">${esc(a.address)}</p>
-        </div>
-      `).join("");
+        </div>`).join("");
     }
 
-    window.addUserAddress = async function (e) {
+    window.addUserAddress = function (e) {
       e.preventDefault();
       if (!state.user) return;
-      const addrs = [...(state.userProfile.addresses || [])];
-      addrs.push({
-        label: document.getElementById("addrLabel").value.trim(),
-        name: document.getElementById("addrName").value.trim(),
-        phone: document.getElementById("addrPhone").value.trim(),
-        address: document.getElementById("addrFull").value.trim(),
-        isDefault: addrs.length === 0
+      const btn = e.target.querySelector('button[type="submit"]');
+      return busy(btn, "Saving...", async () => {
+        const addrs = [...(state.userProfile.addresses || [])];
+        addrs.push({
+          label: document.getElementById("addrLabel").value.trim(),
+          name: document.getElementById("addrName").value.trim(),
+          phone: document.getElementById("addrPhone").value.trim(),
+          address: document.getElementById("addrFull").value.trim(),
+          isDefault: addrs.length === 0
+        });
+        await setDoc(doc(db, "users", state.user.uid), { addresses: addrs }, { merge: true });
+        e.target.reset();
+        showToast("Address save ho gaya!");
       });
-      await setDoc(doc(db, "users", state.user.uid), { addresses: addrs }, { merge: true });
-      e.target.reset();
-      showToast("Address saved!");
     };
 
-    window.setDefaultAddress = async function (idx) {
-      const addrs = (state.userProfile.addresses || []).map((a, i) => ({ ...a, isDefault: i === idx }));
-      await setDoc(doc(db, "users", state.user.uid), { addresses: addrs }, { merge: true });
-      showToast("Default address updated!");
+    window.setDefaultAddress = function (idx, btn) {
+      return busy(btn, "...", async () => {
+        const addrs = (state.userProfile.addresses || []).map((a, i) => ({ ...a, isDefault: i === idx }));
+        await setDoc(doc(db, "users", state.user.uid), { addresses: addrs }, { merge: true });
+        showToast("Default address update ho gaya!");
+      });
     };
 
-    window.deleteUserAddress = async function (idx) {
-      const addrs = (state.userProfile.addresses || []).filter((_, i) => i !== idx);
-      await setDoc(doc(db, "users", state.user.uid), { addresses: addrs }, { merge: true });
-      showToast("Address removed.");
+    window.deleteUserAddress = function (idx, btn) {
+      if (!confirm("Ye address delete karein?")) return;
+      return busy(btn, "...", async () => {
+        const addrs = (state.userProfile.addresses || []).filter((_, i) => i !== idx);
+        await setDoc(doc(db, "users", state.user.uid), { addresses: addrs }, { merge: true });
+        showToast("Address remove ho gaya.");
+      });
     };
 
-    // ==================== 9. KYC: GALLERY ID + STRICT LIVE CAMERA SELFIE ====================
-    window.handleKycIdUpload = function (e) {
+    // ==================== 9. KYC ====================
+    function compressImage(file, maxW, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleKycIdUpload = async function (e) {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxW = 800;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          state.kycIdBase64 = canvas.toDataURL("image/jpeg", 0.72);
-          const prev = document.getElementById("kycIdPreview");
-          prev.src = state.kycIdBase64;
-          prev.classList.remove("hidden");
-          showToast("ID photo ready!");
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+      try {
+        state.kycIdBase64 = await compressImage(file, 800, 0.72);
+        const prev = document.getElementById("kycIdPreview");
+        prev.src = state.kycIdBase64;
+        prev.classList.remove("hidden");
+        showToast("ID photo ready!");
+      } catch (err) {
+        showToast("ID photo load nahi hua.");
+      }
     };
 
     window.startKycCamera = async function () {
@@ -1533,7 +1371,7 @@
         document.getElementById("btnSwitchCamera").classList.remove("hidden");
         document.getElementById("btnCaptureSelfie").classList.remove("hidden");
       } catch (err) {
-        errEl.textContent = "Camera access denied or unavailable. Please allow camera permission.";
+        errEl.textContent = "Camera access denied ya unavailable. Camera permission allow karein.";
         errEl.classList.remove("hidden");
       }
     };
@@ -1550,15 +1388,16 @@
       canvas.height = video.videoHeight || 480;
       canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
       state.kycSelfieBase64 = canvas.toDataURL("image/jpeg", 0.75);
-
       stopKycCamera();
       const prev = document.getElementById("kycSelfiePreview");
       prev.src = state.kycSelfieBase64;
       prev.classList.remove("hidden");
       document.getElementById("kycCameraPlaceholder").classList.add("hidden");
-      document.getElementById("btnOpenCamera").textContent = "Retake Selfie";
-      document.getElementById("btnOpenCamera").classList.remove("hidden");
-      showToast("Live selfie captured!");
+      const openBtn = document.getElementById("btnOpenCamera");
+      openBtn.innerHTML = `<i data-lucide="camera" class="w-3.5 h-3.5"></i> Retake Selfie`;
+      openBtn.classList.remove("hidden");
+      lucide.createIcons();
+      showToast("Live selfie capture ho gaya!");
     };
 
     function stopKycCamera() {
@@ -1566,21 +1405,19 @@
         state.kycStream.getTracks().forEach((t) => t.stop());
         state.kycStream = null;
       }
-      document.getElementById("kycVideo").classList.add("hidden");
+      const v = document.getElementById("kycVideo");
+      if (v) { v.srcObject = null; v.classList.add("hidden"); }
       document.getElementById("btnSwitchCamera").classList.add("hidden");
       document.getElementById("btnCaptureSelfie").classList.add("hidden");
     }
 
-    window.submitKycVerification = async function () {
-      if (!state.user) return;
-      if (!state.kycIdBase64 || !state.kycSelfieBase64) {
-        showToast("Please upload your ID photo AND capture a live selfie.");
-        return;
-      }
-      const btn = document.getElementById("btnSubmitKyc");
-      btn.disabled = true;
-      btn.textContent = "Submitting KYC...";
-      try {
+    window.submitKycVerification = function (btn) {
+      return busy(btn, "KYC submit ho raha hai...", async () => {
+        if (!state.user) return showToast("Pehle sign in karein.");
+        if (!state.kycIdBase64 || !state.kycSelfieBase64) {
+          showToast("ID photo upload karein AUR live selfie capture karein.");
+          return;
+        }
         await setDoc(doc(db, "kyc_requests", state.user.uid), {
           uid: state.user.uid,
           userName: state.userProfile.fullName || state.user.displayName || "Customer",
@@ -1592,25 +1429,18 @@
           status: "Pending",
           submittedAt: serverTimestamp()
         });
-        showToast("KYC submitted! Admin will review & approve shortly.");
-      } catch (err) {
-        showToast("KYC submit failed: " + err.code);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Submit KYC for Admin Approval";
-      }
+        showToast("KYC submit ho gaya! Admin jaldi review karega.");
+      });
     };
 
-    // ==================== 10. 3-WAY CUSTOMER SUPPORT ====================
+    // ==================== 10. SUPPORT ====================
     window.openWhatsAppSupport = function () {
-      const phone = "917400747078";
       const text = encodeURIComponent("Hi Rentokart! I need help with an outfit rental.");
-      window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener");
+      window.open(`https://wa.me/917400747078?text=${text}`, "_blank", "noopener");
     };
 
     window.openInstagramSupport = function () {
-      const username = "princejha01";
-      window.open(`https://instagram.com/${username}`, "_blank", "noopener");
+      window.open("https://instagram.com/princejha01", "_blank", "noopener");
     };
 
     window.openSupportModal = function () {
@@ -1642,29 +1472,26 @@
           const isUser = m.sender !== "admin";
           return `
             <div class="flex ${isUser ? "justify-end" : "justify-start"}">
-              <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs ${
-                isUser ? "bg-plum text-white rounded-br-sm" : "bg-white border border-petal text-plum rounded-bl-sm"
-              }">
+              <div class="max-w-[80%] px-3.5 py-2 rounded-2xl text-xs ${isUser ? "bg-plum text-white rounded-br-sm" : "bg-white border border-petal text-plum rounded-bl-sm"}">
                 <p>${esc(m.text)}</p>
               </div>
-            </div>
-          `;
+            </div>`;
         }).join("");
         listEl.scrollTop = listEl.scrollHeight;
-      });
+      }, (err) => console.warn("Chat:", err.code));
     }
 
-    window.sendSupportMessage = async function (e) {
+    window.sendSupportMessage = function (e) {
       e.preventDefault();
       const input = document.getElementById("supportMsgInput");
       const text = input.value.trim();
       if (!text) return;
-      input.value = "";
+      const btn = e.target.querySelector('button[type="submit"]');
 
-      const chatId = getActiveChatId();
-      const userName = state.user ? (state.userProfile.fullName || state.user.displayName || state.user.email) : "Guest Shopper";
+      return busy(btn, "...", async () => {
+        const chatId = getActiveChatId();
+        const userName = state.user ? (state.userProfile.fullName || state.user.displayName || state.user.email) : "Guest Shopper";
 
-      try {
         await setDoc(doc(db, "support_chats", chatId), {
           chatId,
           userName,
@@ -1681,13 +1508,13 @@
           senderName: userName,
           createdAt: serverTimestamp()
         });
-      } catch (err) {
-        showToast("Message failed: " + err.code);
-      }
+        input.value = "";
+      });
     };
 
-    // ==================== 11. FILTERS, WISHLIST & BOOT ====================
+    // ==================== 11. FILTERS & WISHLIST ====================
     window.selectOccasion = (occ) => { state.selectedOccasion = occ; renderOccasionPills(); renderCatalog(); };
+
     window.resetFilters = () => {
       state.selectedOccasion = "All";
       state.searchQuery = "";
@@ -1697,17 +1524,20 @@
       renderOccasionPills();
       renderCatalog();
     };
+
     window.toggleWishlist = (id) => {
       state.wishlist = state.wishlist.includes(id) ? state.wishlist.filter((x) => x !== id) : [...state.wishlist, id];
       localStorage.setItem("rk_wishlist", JSON.stringify(state.wishlist));
       updateWishlistBadge();
       renderCatalog();
     };
+
     window.toggleWishlistOnly = () => {
       state.wishlistOnly = !state.wishlistOnly;
       renderCatalog();
-      showToast(state.wishlistOnly ? "Showing saved outfits" : "Showing all outfits");
+      showToast(state.wishlistOnly ? "Saved outfits dikha rahe hain" : "Saare outfits dikha rahe hain");
     };
+
     function updateWishlistBadge() {
       const b = document.getElementById("wishlistBadge");
       b.textContent = state.wishlist.length;
@@ -1728,8 +1558,14 @@
       state.sortBy = e.target.value;
       renderCatalog();
     });
-    document.getElementById("bmStartDate").addEventListener("change", () => { checkBookingAvailability(); updateBookingTotals(); });
-    document.getElementById("bmEndDate").addEventListener("change", () => { checkBookingAvailability(); updateBookingTotals(); });
+    document.getElementById("bmStartDate").addEventListener("change", () => {
+      checkBookingAvailability();
+      updateBookingTotals();
+    });
+    document.getElementById("bmEndDate").addEventListener("change", () => {
+      checkBookingAvailability();
+      updateBookingTotals();
+    });
 
     renderOccasionPills();
     updateWishlistBadge();
@@ -1738,4 +1574,3 @@
   </script>
 </body>
 </html>
-```
